@@ -8,3 +8,5 @@ export const nutritionModule = {
 } as const satisfies ModuleManifest;
 
 export type { FoodEntry, FoodEntryInsert } from "./types";
+export { getDayTotals } from "./server/queries";
+export { NutritionPanel } from "./components/nutrition-panel";

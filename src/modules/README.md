@@ -25,6 +25,6 @@ src/modules/<nom>/
 |-------------|------------------------------------------|
 | profile     | profiles                                 |
 | nutrition   | food_entries                             |
-| weight      | weight_entries                           |
+| weight      | weight_entries, body_measurements        |
 | training    | exercises, workouts, workout_sets        |
 | dashboard   | aucune (agrégation)                      |

@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      body_measurements: {
+        Row: {
+          arm_cm: number | null
+          chest_cm: number | null
+          created_at: string
+          hips_cm: number | null
+          id: string
+          measured_on: string
+          neck_cm: number | null
+          thigh_cm: number | null
+          updated_at: string
+          user_id: string
+          waist_cm: number | null
+        }
+        Insert: {
+          arm_cm?: number | null
+          chest_cm?: number | null
+          created_at?: string
+          hips_cm?: number | null
+          id?: string
+          measured_on?: string
+          neck_cm?: number | null
+          thigh_cm?: number | null
+          updated_at?: string
+          user_id?: string
+          waist_cm?: number | null
+        }
+        Update: {
+          arm_cm?: number | null
+          chest_cm?: number | null
+          created_at?: string
+          hips_cm?: number | null
+          id?: string
+          measured_on?: string
+          neck_cm?: number | null
+          thigh_cm?: number | null
+          updated_at?: string
+          user_id?: string
+          waist_cm?: number | null
+        }
+        Relationships: []
+      }
       exercises: {
         Row: {
           archived: boolean
@@ -93,6 +135,7 @@ export type Database = {
           created_at: string
           daily_calorie_target: number | null
           display_name: string | null
+          goal: string | null
           height_cm: number | null
           id: string
           sex: string | null
@@ -105,6 +148,7 @@ export type Database = {
           created_at?: string
           daily_calorie_target?: number | null
           display_name?: string | null
+          goal?: string | null
           height_cm?: number | null
           id: string
           sex?: string | null
@@ -117,6 +161,7 @@ export type Database = {
           created_at?: string
           daily_calorie_target?: number | null
           display_name?: string | null
+          goal?: string | null
           height_cm?: number | null
           id?: string
           sex?: string | null
@@ -212,6 +257,7 @@ export type Database = {
       workouts: {
         Row: {
           created_at: string
+          duration_min: number | null
           id: string
           name: string | null
           notes: string | null
@@ -221,6 +267,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          duration_min?: number | null
           id?: string
           name?: string | null
           notes?: string | null
@@ -230,6 +277,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          duration_min?: number | null
           id?: string
           name?: string | null
           notes?: string | null

@@ -11,3 +11,5 @@ export const dashboardModule = {
   href: "/tableau-de-bord",
   tables: [],
 } as const satisfies ModuleManifest;
+
+export { DashboardPanel } from "./components/dashboard-panel";

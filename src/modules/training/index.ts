@@ -8,3 +8,6 @@ export const trainingModule = {
 } as const satisfies ModuleManifest;
 
 export type { Exercise, Workout, WorkoutSet } from "./types";
+export type { WorkoutSummary } from "./server/queries";
+export { getLatestWorkout } from "./server/queries";
+export { TrainingPanel, WorkoutPanel } from "./components/training-panel";

@@ -4,7 +4,9 @@ export const weightModule = {
   id: "weight",
   label: "Poids",
   href: "/poids",
-  tables: ["weight_entries"],
+  tables: ["weight_entries", "body_measurements"],
 } as const satisfies ModuleManifest;
 
-export type { WeightEntry, WeightEntryInsert } from "./types";
+export type { BodyMeasurement, WeightEntry, WeightEntryInsert } from "./types";
+export { getLatestWeight } from "./server/queries";
+export { WeightPanel } from "./components/weight-panel";
