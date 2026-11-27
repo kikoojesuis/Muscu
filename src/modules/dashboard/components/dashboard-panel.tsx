@@ -7,52 +7,45 @@ import { requestToday } from "@/lib/today";
 import { getDayTotals } from "@/modules/nutrition";
 import { getMyProfile } from "@/modules/profile";
 import { getLatestWorkout } from "@/modules/training";
-import { getLatestWeight } from "@/modules/weight";
+
+import { getEnergySummary } from "../server/summary";
+import { Methodology, PeriodBalance, TodayEnergy, WeightOutlook } from "./energy-sections";
 
 /**
- * Résumé du jour, construit uniquement à partir de l'API publique des
- * autres modules. Les calculs (déficit, tendance, projection) viendront ensuite.
+ * Résumé du jour, construit à partir de l'API publique des autres modules ;
+ * les calculs viennent du module de calcul.
  */
 export async function DashboardPanel() {
   const today = await requestToday();
-  const [totals, weight, workout, profile] = await Promise.all([
+  const profile = await getMyProfile();
+  const [totals, workout, summary] = await Promise.all([
     getDayTotals(today),
-    getLatestWeight(),
     getLatestWorkout(),
-    getMyProfile(),
+    getEnergySummary(today, profile),
   ]);
 
   const profileIncomplete = !profile?.height_cm || !profile.birth_date || !profile.sex || !profile.goal;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       {profileIncomplete && (
         <Tile href="/profil" title="Complète ton profil" highlight>
           Taille, date de naissance, sexe et objectif servent au calcul de ta dépense.
         </Tile>
       )}
-      <Tile href="/calories" title="Calories aujourd’hui">
-        <span className="text-2xl font-semibold text-foreground tabular-nums">{totals.calories}</span> kcal · P{" "}
-        {formatNumber(totals.protein_g, 0)} g · G {formatNumber(totals.carbs_g, 0)} g · L{" "}
+      <TodayEnergy summary={summary} intake={totals.calories} />
+      <Tile href="/calories" title="Repas du jour">
+        {totals.calories} kcal · P {formatNumber(totals.protein_g, 0)} g · G {formatNumber(totals.carbs_g, 0)} g · L{" "}
         {formatNumber(totals.fat_g, 0)} g
       </Tile>
-      <Tile href="/poids" title="Dernière pesée">
-        {weight ? (
-          <>
-            <span className="text-2xl font-semibold text-foreground tabular-nums">
-              {formatNumber(weight.weight_kg)}
-            </span>{" "}
-            kg · {formatDay(weight.measured_on)}
-          </>
-        ) : (
-          "Aucune pesée. Touche pour en ajouter une."
-        )}
-      </Tile>
+      <PeriodBalance summary={summary} />
+      <WeightOutlook summary={summary} />
       <Tile href={workout ? `/entrainement/${workout.id}` : "/entrainement"} title="Dernière séance">
         {workout
           ? `${workout.name || "Séance"} · ${formatDay(workout.performed_on)} · ${workout.setCount} série${workout.setCount > 1 ? "s" : ""}`
           : "Aucune séance. Touche pour en commencer une."}
       </Tile>
+      <Methodology />
     </div>
   );
 }

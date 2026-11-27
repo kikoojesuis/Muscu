@@ -2,7 +2,7 @@
 
 import { Field, FormMessage, SelectField, SubmitButton, useFormSubmit } from "@/components/form";
 
-import { GOAL_OPTIONS, SEX_OPTIONS } from "../lib/options";
+import { ACTIVITY_OPTIONS, GOAL_OPTIONS, SEX_OPTIONS } from "../lib/options";
 import { updateProfile } from "../server/actions";
 import type { Profile } from "../types";
 
@@ -45,6 +45,14 @@ export function ProfileForm({ profile, today }: { profile: Profile | null; today
         placeholder="Non renseigné"
         defaultValue={profile?.goal ?? ""}
         error={errors.goal}
+      />
+      <SelectField
+        label="Activité au quotidien, hors musculation"
+        name="activity_level"
+        options={ACTIVITY_OPTIONS}
+        defaultValue={profile?.activity_level ?? "moderate"}
+        error={errors.activity_level}
+        className="sm:col-span-2"
       />
       <Field
         label="Poids cible (kg)"

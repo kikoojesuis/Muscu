@@ -22,6 +22,23 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    // Le module de calcul reste pur : testable sans base, sans React, sans Next.
+    files: ["src/modules/calculations/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/*", "next", "next/*", "react", "react/*", "react-dom", "@supabase/*", "server-only"],
+              message: "Le module de calcul n'importe que ses propres fichiers (et node: dans les tests).",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

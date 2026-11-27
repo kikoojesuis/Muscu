@@ -117,3 +117,14 @@ export async function getLatestWorkout(): Promise<WorkoutSummary | null> {
   const [latest] = await getRecentWorkouts(1);
   return latest ?? null;
 }
+
+/** Durées des séances depuis `from`, pour la dépense. */
+export async function getSessionDurations(from: string): Promise<{ day: string; durationMin: number | null }[]> {
+  const { supabase } = await requireUser();
+  const { data, error } = await supabase
+    .from("workouts")
+    .select("performed_on, duration_min")
+    .gte("performed_on", from);
+  if (error) throw new Error(`Lecture des séances impossible : ${error.message}`);
+  return data.map((w) => ({ day: w.performed_on, durationMin: w.duration_min }));
+}

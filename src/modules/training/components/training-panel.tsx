@@ -1,9 +1,12 @@
 import { notFound } from "next/navigation";
 
+import { Stat } from "@/components/estimate";
 import { DeleteButton } from "@/components/form";
 import { Section } from "@/components/section";
-import { formatDay } from "@/lib/dates";
+import { formatDay, formatNumber } from "@/lib/dates";
 import { requestToday } from "@/lib/today";
+import { sessionExpenditure, weightOn } from "@/modules/calculations";
+import { getWeightsSince } from "@/modules/weight";
 
 import { deleteWorkout } from "../server/actions";
 import { getExerciseNames, getRecentExercises, getRecentWorkouts, getWorkout } from "../server/queries";
@@ -56,6 +59,7 @@ export async function WorkoutPanel({ workoutId }: { workoutId: Promise<string> }
       <Section title="Ajouter un exercice">
         <AddExerciseForm workoutId={workout.id} recent={recent} knownExercises={known} />
       </Section>
+      <SessionEnergy performedOn={workout.performed_on} durationMin={workout.duration_min} />
       <Section title="Exercices de la séance">
         <WorkoutExercises workoutId={workout.id} exercises={workout.exercises} />
       </Section>
@@ -63,5 +67,30 @@ export async function WorkoutPanel({ workoutId }: { workoutId: Promise<string> }
         <WorkoutInfoForm workout={workout} today={today} />
       </Section>
     </div>
+  );
+}
+
+/** Dépense estimée de la séance (MET × poids × durée), avec le poids du jour. */
+async function SessionEnergy({ performedOn, durationMin }: { performedOn: string; durationMin: number | null }) {
+  const weightKg = weightOn(await getWeightsSince(performedOn), performedOn);
+  if (!durationMin || weightKg === null) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        {durationMin
+          ? "Ajoute une pesée pour estimer la dépense de la séance."
+          : "Renseigne la durée (en bas) pour estimer la dépense de la séance."}
+      </p>
+    );
+  }
+  return (
+    <Section title="Dépense de la séance">
+      <Stat
+        label={`${durationMin} min à ${formatNumber(weightKg)} kg`}
+        value={sessionExpenditure(weightKg, durationMin)}
+        unit="kcal"
+        precision={{ step: 10 }}
+        note="5 MET pour la musculation ; la fourchette va de 3,5 (léger) à 6 MET (intense)."
+      />
+    </Section>
   );
 }

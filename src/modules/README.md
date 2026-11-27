@@ -28,3 +28,8 @@ src/modules/<nom>/
 | weight      | weight_entries, body_measurements        |
 | training    | exercises, workouts, workout_sets        |
 | dashboard   | aucune (agrégation)                      |
+| calculations | aucune (fonctions pures, testées : `npm test`) |
+
+Le module `calculations` n'a ni page ni table : il ne figure pas dans le
+registre. ESLint lui interdit tout import extérieur (base, React, Next), ce
+qui le garde testable avec `node --test`, sans dépendance.

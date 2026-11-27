@@ -48,3 +48,17 @@ export async function getRecentFoods(limit = 8): Promise<RecentFood[]> {
 export async function getDayTotals(day: string) {
   return sumMacros(await getFoodEntries(day));
 }
+
+/** Calories totales par jour depuis `from` (jours sans repas absents). */
+export async function getDailyCalories(from: string): Promise<{ day: string; calories: number }[]> {
+  const { supabase } = await requireUser();
+  const { data, error } = await supabase
+    .from("food_entries")
+    .select("eaten_on, calories")
+    .gte("eaten_on", from)
+    .order("eaten_on");
+  if (error) throw new Error(`Lecture des apports impossible : ${error.message}`);
+  const byDay = new Map<string, number>();
+  for (const entry of data) byDay.set(entry.eaten_on, (byDay.get(entry.eaten_on) ?? 0) + entry.calories);
+  return [...byDay].map(([day, calories]) => ({ day, calories }));
+}

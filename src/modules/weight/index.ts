@@ -8,5 +8,5 @@ export const weightModule = {
 } as const satisfies ModuleManifest;
 
 export type { BodyMeasurement, WeightEntry, WeightEntryInsert } from "./types";
-export { getLatestWeight } from "./server/queries";
+export { getLatestWeight, getWeightsSince } from "./server/queries";
 export { WeightPanel } from "./components/weight-panel";
